@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpenglow Bäckerei | Handgemachte Tradition seit 1987</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FDF6E9;
+            --warm-brown: #8B4513;
+            --deep-brown: #3D2314;
+            --gold: #D4A853;
+            --gold-light: #E8C77B;
+            --terracotta: #C4704B;
+            --sage: #8B9A7D;
+            --off-white: #FEFCF7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--deep-brown);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Grain Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, var(--cream) 0%, transparent 100%);
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(253, 246, 233, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 30px rgba(61, 35, 20, 0.08);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--warm-brown);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--deep-brown);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--warm-brown);
+            color: var(--cream) !important;
+            padding: 0.75rem 1.75rem !important;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--deep-brown);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(61, 35, 20, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 8rem 4rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            padding-right: 4rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(212, 168, 83, 0.15);
+            border: 1px solid var(--gold);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--warm-brown);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .hero-badge span {
+            font-size: 1rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.1s forwards;
+            opacity: 0;
+        }
+
+        .hero h1 .highlight {
+            color: var(--terracotta);
+            font-style: italic;
+        }
+
+        .hero-text {
+            font-size: 1.15rem;
+            color: rgba(61, 35, 20, 0.75);
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            padding: 1rem 2.25rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--warm-brown);
+            color: var(--cream);
+        }
+
+        .btn-primary:hover {
+            background: var(--deep-brown);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(61, 35, 20, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--deep-brown);
+            border: 2px solid var(--deep-brown);
+        }
+
+        .btn-secondary:hover {
+            background: var(--deep-brown);
+            color: var(--cream);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 600px;
+            animation: fadeIn 1s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-image-main {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px 100px 20px 100px;
+            box-shadow: 0 30px 80px rgba(61, 35, 20, 0.2);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--off-white);
+            padding: 1.25rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 50px rgba(61, 35, 20, 0.12);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            bottom: 10%;
+            left: -60px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .floating-card-1 .icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .floating-card-1 .text {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .floating-card-1 .subtext {
+            font-size: 0.8rem;
+            color: rgba(61, 35, 20, 0.6);
+        }
+
+        .floating-card-2 {
+            top: 15%;
+            right: -40px;
+            animation-delay: -2s;
+        }
+
+        .floating-card-2 .stars {
+            color: var(--gold);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        .floating-card-2 .rating-text {
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        /* Decorative elements */
+        .deco-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 168, 83, 0.3);
+        }
+
+        .deco-circle-1 {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -100px;
+            animation: rotate 30s linear infinite;
+        }
+
+        .deco-circle-2 {
+            width: 250px;
+            height: 250px;
+            bottom: 50px;
+            left: 30%;
+            border-color: rgba(196, 112, 75, 0.2);
+            animation: rotate 25s linear infinite reverse;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--deep-brown);
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: var(--cream);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            letter-spacing: 0.05em;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 8rem 4rem;
+            background: var(--off-white);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: rgba(61, 35, 20, 0.7);
+            font-size: 1.1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--cream);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(61, 35, 20, 0.15);
+        }
+
+        .product-image {
+            height: 280px;
+            background: linear-gradient(135deg, var(--warm-brown) 0%, var(--terracotta) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(61, 35, 20, 0.3) 0%, transparent 50%);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gold);
+            color: var(--deep-brown);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-content {
+            padding: 1.75rem;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--terracotta);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: rgba(61, 35, 20, 0.7);
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--warm-brown);
+        }
+
+        .product-price span {
+            font-size: 0.9rem;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            opacity: 0.6;
+        }
+
+        .add-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--deep-brown);
+            color: var(--cream);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-btn:hover {
+            background: var(--terracotta);
+            transform: rotate(90deg);
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-images {
+            position: relative;
+            height: 600px;
+        }
+
+        .about-img-1 {
+            position: absolute;
+            width: 70%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--sage) 0%, #6B7A5D 100%);
+            border-radius: 20px;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 25px 60px rgba(61, 35, 20, 0.15);
+        }
+
+        .about-img-2 {
+            position: absolute;
+            width: 60%;
+            height: 350px;
+            background: linear-gradient(135deg, var(--terracotta) 0%, #A85A3A 100%);
+            border-radius: 20px;
+            bottom: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: 0 25px 60px rgba(61, 35, 20, 0.15);
+        }
+
+        .experience-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--gold);
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(212, 168, 83, 0.4);
+            z-index: 2;
+        }
+
+        .experience-badge .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            line-height: 1;
+        }
+
+        .experience-badge .text {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--deep-brown);
+        }
+
+        .about-content {
+            padding-left: 2rem;
+        }
+
+        .about-content .section-tag {
+            text-align: left;
+        }
+
+        .about-content .section-title {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text {
+            color: rgba(61, 35, 20, 0.75);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 168, 83, 0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .feature-text {
+            font-weight: 500;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--deep-brown);
+            padding: 8rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '"';
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 40rem;
+            color: rgba(255, 255, 255, 0.02);
+            top: -150px;
+            left: -50px;
+            line-height: 1;
+        }
+
+        .testimonials .section-tag {
+            color: var(--gold);
+        }
+
+        .testimonials .section-title {
+            color: var(--cream);
+        }
+
+        .testimonials .section-desc {
+            color: rgba(253, 246, 233, 0.6);
+        }
+
+        .testimonial-slider {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-style: italic;
+            color: var(--cream);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), var(--terracotta));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--cream);
+        }
+
+        .author-info {
+            text-align: left;
+        }
+
+        .author-name {
+            color: var(--cream);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .author-role {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 4rem;
+            background: var(--off-white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: rgba(61, 35, 20, 0.7);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--cream);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 5px 20px rgba(61, 35, 20, 0.08);
+        }
+
+        .contact-text {
+            font-weight: 500;
+        }
+
+        .contact-form {
+            background: var(--cream);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(61, 35, 20, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--deep-brown);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid rgba(61, 35, 20, 0.1);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--off-white);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212, 168, 83, 0.15);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--warm-brown);
+            color: var(--cream);
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--deep-brown);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(61, 35, 20, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-brown);
+            padding: 5rem 4rem 2rem;
+            color: var(--cream);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+        }
+
+        .footer-brand .logo {
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand .logo-icon {
+            background: var(--gold);
+        }
+
+        .footer-brand p {
+            opacity: 0.7;
+            line-height: 1.8;
+            max-width: 300px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: rgba(253, 246, 233, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 6rem 2rem 3rem;
+                text-align: center;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+            }
+            
+            .hero-text {
+                margin: 0 auto 2rem;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-visual {
+                height: 400px;
+                margin-top: 3rem;
+            }
+            
+            .floating-card {
+                display: none;
+            }
+            
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 3rem 2rem;
+            }
+            
+            .products {
+                padding: 5rem 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+            
+            .about {
+                grid-template-columns: 1fr;
+                padding: 5rem 2rem;
+                gap: 3rem;
+            }
+            
+            .about-images {
+                height: 400px;
+            }
+            
+            .about-content {
+                padding-left: 0;
+                text-align: center;
+            }
+            
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials {
+                padding: 5rem 2rem;
+            }
+            
+            .contact {
+                padding: 5rem 2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">🥐</div>
+            Alpenglow
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Produkte</a></li>
+            <li><a href="#about">Über Uns</a></li>
+            <li><a href="#testimonials">Bewertungen</a></li>
+            <li><a href="#contact" class="nav-cta">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="deco-circle deco-circle-1"></div>
+        <div class="deco-circle deco-circle-2"></div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>🌾</span> Traditionelle Schweizer Backkunst
+            </div>
+            <h1>Frisch gebacken mit <span class="highlight">Liebe</span> & Tradition</h1>
+            <p class="hero-text">Seit 1987 verwöhnen wir Zürich mit handgemachten Backwaren aus besten Bio-Zutaten. Jeden Morgen frisch – für den perfekten Start in den Tag.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">Sortiment entdecken →</a>
+                <a href="#about" class="btn btn-secondary">Unsere Geschichte</a>
+            </div>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="hero-image-main" style="background: linear-gradient(135deg, #C4704B 0%, #8B4513 100%); display: flex; align-items: center; justify-content: center; font-size: 8rem;">
+                🍞
+            </div>
+            
+            <div class="floating-card floating-card-1">
+                <div class="icon">🏆</div>
+                <div>
+                    <div class="text">Bestes Brot 2024</div>
+                    <div class="subtext">Zürich Gastro Award</div>
+                </div>
+            </div>
+            
+            <div class="floating-card floating-card-2">
+                <div class="stars">★★★★★</div>
+                <div class="rating-text">4.9 / 5 Sterne</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">37+</div>
+            <div class="stat-label">Jahre Erfahrung</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Brotsorten</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Bio Zutaten</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">15k+</div>
+            <div class="stat-label">Zufriedene Kunden</div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-header reveal">
+            <div class="section-tag">Unser Sortiment</div>
+            <h2 class="section-title">Handgemachte Köstlichkeiten</h2>
+            <p class="section-desc">Jeden Morgen ab 5 Uhr frisch aus dem Ofen – mit Rezepten, die seit Generationen weitergegeben werden.</p>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card reveal">
+                <div class="product-image">
+                    <span class="product-badge">Bestseller</span>
+                    🥖
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Klassiker</div>
+                    <h3 class="product-name">Alpenbrot</h3>
+                    <p class="product-desc">Rustikales Weizenmischbrot mit knuspriger Kruste und saftigem Kern.</p>
+                    <div class="product-footer">
+                        <div class="product-price">CHF 6.90 <span>/ Stück</span></div>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card reveal">
+                <div class="product-image" style="background: linear-gradient(135deg, #D4A853 0%, #B8922F 100%);">
+                    🥐
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Feingebäck</div>
+                    <h3 class="product-name">Butter-Gipfeli</h3>
+                    <p class="product-desc">Luftig-leichte Croissants aus echter Schweizer Butter.</p>
+                    <div class="product-footer">
+                        <div class="product-price">CHF 3.50 <span>/ Stück</span></div>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card reveal">
+                <div class="product-image" style="background: linear-gradient(135deg, #8B9A7D 0%, #6B7A5D 100%);">
+                    <span class="product-badge">Neu</span>
+                    🌿
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Spezialität</div>
+                    <h3 class="product-name">Kräuter-Focaccia</h3>
+                    <p class="product-desc">Italienisch inspiriert mit frischen Alpenkräutern und Olivenöl.</p>
+                    <div class="product-footer">
+                        <div class="product-price">CHF 8.50 <span>/ Stück</span></div>
+                        <button class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-images reveal">
+            <div class="about-img-1">👨‍🍳</div>
+            <div class="about-img-2">🌾</div>
+            <div class="experience-badge">
+                <div class="number">37</div>
+                <div class="text">Jahre</div>
+            </div>
+        </div>
+        
+        <div class="about-content reveal">
+            <div class="section-tag">Unsere Geschichte</div>
+            <h2 class="section-title">Tradition trifft Leidenschaft</h2>
+            <p class="about-text">Was 1987 als kleine Familienbäckerei in Zürich begann, ist heute ein Ort der Begegnung. Drei Generationen Handwerkskunst fliessen in jedes Brot, das unseren Ofen verlässt. Wir glauben: Gutes Brot braucht Zeit, Liebe und die besten Zutaten.</p>
+            
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">🌱</div>
+                    <span class="feature-text">100% Bio-Zutaten</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏔️</div>
+                    <span class="feature-text">Regionale Lieferanten</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">👨‍👩‍👧</div>
+                    <span class="feature-text">Familiengeführt</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⏰</div>
+                    <span class="feature-text">Täglich frisch ab 5 Uhr</span>
+                </div>
+            </div>
+            
+            <a href="#contact" class="btn btn-primary">Mehr erfahren →</a>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header reveal">
+            <div class="section-tag">Kundenstimmen</div>
+            <h2 class="section-title">Was unsere Kunden sagen</h2>
+            <p class="section-desc">Über 15'000 zufriedene Kunden vertrauen auf unsere Backkunst.</p>
+        </div>
+        
+        <div class="testimonial-slider reveal">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Das beste Brot in ganz Zürich! Seit ich Alpenglow entdeckt habe, kaufe ich nirgendwo anders mehr ein. Die Butter-Gipfeli sind der absolute Wahnsinn."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SM</div>
+                    <div class="author-info">
+                        <div class="author-name">Sarah Müller</div>
+                        <div class="author-role">Stammkundin seit 2018</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <h3>Besuchen Sie uns</h3>
+                <p>Wir freuen uns auf Ihren Besuch in unserer Bäckerei. Geniessen Sie frischen Kaffee und warme Backwaren in gemütlicher Atmosphäre.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <span class="contact-text">Bahnhofstrasse 42, 8001 Zürich</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <span class="contact-text">+41 44 123 45 67</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <span class="contact-text">hallo@alpenglow-baeckerei.ch</span>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <span class="contact-text">Mo-Sa: 06:00 - 19:00 Uhr</span>
+                    </div>
+                </div>
+            </div>
+            
+            <form class="contact-form reveal">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Vorname</label>
+                        <input type="text" placeholder="Max">
+                    </div>
+                    <div class="form-group">
+                        <label>Nachname</label>
+                        <input type="text" placeholder="Muster">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>E-Mail</label>
+                    <input type="email" placeholder="max@beispiel.ch">
+                </div>
+                <div class="form-group">
+                    <label>Nachricht</label>
+                    <textarea placeholder="Wie können wir Ihnen helfen?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Nachricht senden →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon">🥐</div>
+                    Alpenglow
+                </a>
+                <p>Handgemachte Backwaren aus Leidenschaft. Seit 1987 Ihr Bäcker des Vertrauens in Zürich.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">📸</a>
+                    <a href="#" class="social-link">🐦</a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Sortiment</h4>
+                <ul>
+                    <li><a href="#">Brote</a></li>
+                    <li><a href="#">Feingebäck</a></li>
+                    <li><a href="#">Torten</a></li>
+                    <li><a href="#">Saisonales</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Service</h4>
+                <ul>
+                    <li><a href="#">Catering</a></li>
+                    <li><a href="#">Bestellungen</a></li>
+                    <li><a href="#">Geschenkkarten</a></li>
+                    <li><a href="#">Backkurse</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Rechtliches</h4>
+                <ul>
+                    <li><a href="#">Impressum</a></li>
+                    <li><a href="#">Datenschutz</a></li>
+                    <li><a href="#">AGB</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <span>© 2024 Alpenglow Bäckerei. Alle Rechte vorbehalten.</span>
+            <span>Mit ♥ gebacken in Zürich</span>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        
+        function revealOnScroll() {
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 150;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add to cart animation
+        document.querySelectorAll('.add-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.innerHTML = '✓';
+                this.style.background = '#8B9A7D';
+                setTimeout(() => {
+                    this.innerHTML = '+';
+                    this.style.background = '';
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
